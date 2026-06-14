@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Professional temperature converter website built using HTML, CSS, and JavaScript." />
+  <title>Temperature Converter | Convert Celsius, Fahrenheit & Kelvin</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <!-- HERO SECTION -->
+  <header class="hero" role="banner">
+    <div class="container hero-inner">
+      <div class="hero-icon" aria-hidden="true">
+        <svg viewBox="0 0 64 64" width="72" height="72">
+          <defs>
+            <linearGradient id="tg" x1="0" x2="0" y1="0" y2="1">
+              <stop offset="0%" stop-color="#38BDF8"/>
+              <stop offset="100%" stop-color="#2563EB"/>
+            </linearGradient>
+          </defs>
+          <path d="M32 6a8 8 0 0 0-8 8v24.5a12 12 0 1 0 16 0V14a8 8 0 0 0-8-8z"
+                fill="none" stroke="url(#tg)" stroke-width="3"/>
+          <circle cx="32" cy="46" r="7" fill="url(#tg)"/>
+          <rect x="30" y="16" width="4" height="24" rx="2" fill="url(#tg)"/>
+        </svg>
+      </div>
+      <h1 class="hero-title">Temperature Converter</h1>
+      <p class="hero-subtitle">
+        Convert temperatures instantly between Celsius, Fahrenheit, and Kelvin with precision and ease.
+      </p>
+    </div>
+  </header>
+
+  <main class="container" id="main">
+    <!-- CONVERTER CARD -->
+    <section class="card converter-card" aria-labelledby="converter-heading">
+      <h2 id="converter-heading" class="sr-only">Converter</h2>
+
+      <div class="field">
+        <label for="temp-input">Temperature Value</label>
+        <input
+          type="number"
+          id="temp-input"
+          inputmode="decimal"
+          step="any"
+          placeholder="Enter temperature"
+          aria-describedby="error-msg"
+        />
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label for="from-unit">From</label>
+          <select id="from-unit" aria-label="From unit">
+            <option value="C">Celsius (°C)</option>
+            <option value="F">Fahrenheit (°F)</option>
+            <option value="K">Kelvin (K)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="to-unit">To</label>
+          <select id="to-unit" aria-label="To unit">
+            <option value="F">Fahrenheit (°F)</option>
+            <option value="C">Celsius (°C)</option>
+            <option value="K">Kelvin (K)</option>
+          </select>
+        </div>
+      </div>
+
+      <p id="error-msg" class="error-msg" role="alert" aria-live="polite"></p>
+
+      <div class="actions">
+        <button id="convert-btn" class="btn btn-primary" type="button">Convert</button>
+        <button id="reset-btn" class="btn btn-secondary" type="button">Reset</button>
+      </div>
+
+      <!-- RESULT -->
+      <div id="result" class="result" aria-live="polite" hidden>
+        <span class="result-original" id="result-original"></span>
+        <span class="result-equals">=</span>
+        <span class="result-converted" id="result-converted"></span>
+      </div>
+    </section>
+
+    <!-- FORMULA SECTION -->
+    <section class="section" aria-labelledby="formula-heading">
+      <h2 id="formula-heading" class="section-title">How Temperature Conversion Works</h2>
+      <div class="formula-grid">
+        <div class="formula-card">
+          <h3>Celsius → Fahrenheit</h3>
+          <code>°F = (°C × 9/5) + 32</code>
+        </div>
+        <div class="formula-card">
+          <h3>Fahrenheit → Celsius</h3>
+          <code>°C = (°F − 32) × 5/9</code>
+        </div>
+        <div class="formula-card">
+          <h3>Kelvin → Celsius</h3>
+          <code>°C = K − 273.15</code>
+        </div>
+        <div class="formula-card">
+          <h3>Kelvin → Fahrenheit</h3>
+          <code>°F = (K − 273.15) × 9/5 + 32</code>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES SECTION -->
+    <section class="section" aria-labelledby="features-heading">
+      <h2 id="features-heading" class="section-title">Why TempConvert Pro</h2>
+      <div class="features-grid">
+        <div class="feature-card"><span class="feature-icon">⚡</span><h3>Instant Conversion</h3><p>Results appear the moment you press convert.</p></div>
+        <div class="feature-card"><span class="feature-icon">🌡️</span><h3>Accurate Results</h3><p>Precise math, rounded to two decimals.</p></div>
+        <div class="feature-card"><span class="feature-icon">📱</span><h3>Mobile Friendly</h3><p>Responsive layout for every screen.</p></div>
+        <div class="feature-card"><span class="feature-icon">🎨</span><h3>Modern Interface</h3><p>Glassmorphism and subtle animations.</p></div>
+        <div class="feature-card"><span class="feature-icon">🔄</span><h3>Multiple Units</h3><p>Celsius, Fahrenheit and Kelvin supported.</p></div>
+        <div class="feature-card"><span class="feature-icon">🚀</span><h3>Fast Performance</h3><p>Zero dependencies, pure vanilla JS.</p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <p class="footer-title">Temperature Converter Project</p>
+      <p>Built using HTML, CSS and JavaScript</p>
+      <p class="footer-copy">© 2026 All Rights Reserved</p>
+    </div>
+  </footer>
+
+  <script src="/script.js"></script>
+</body>
+</html>
